@@ -19,7 +19,8 @@ What user or business behavior must change?
 
 ## Quality Gates
 
-- `pnpm lint`
+- `pnpm exec eslint .`
 - `pnpm typecheck`
 - `pnpm test`
+- `pnpm build`
 - Playwright smoke for the primary route

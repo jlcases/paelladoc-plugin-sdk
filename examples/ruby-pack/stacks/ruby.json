@@ -1,0 +1,16 @@
+{
+  "schema_version": "1",
+  "key": "ruby",
+  "label": "Ruby",
+  "languages": ["ruby"],
+  "frameworks": [],
+  "recommended_gates": [
+    "bundle check",
+    "bundle exec rubocop",
+    "bundle exec rspec"
+  ],
+  "detection": {
+    "required_any": ["Gemfile", "*.gemspec"],
+    "optional": [".rubocop.yml", ".rspec", "spec"]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1",
+  "id": "dev.paelladoc.dotnet-pack",
+  "plugin_type": "stack_pack",
+  "name": ".NET Pack",
+  "version": "0.1.0",
+  "publisher": "PAELLADOC",
+  "license": "MIT",
+  "homepage": "https://dotnet.microsoft.com/",
+  "description": "Skills, templates, and validators for production .NET services and libraries.",
+  "permissions": {
+    "repo_read": true,
+    "repo_write": false,
+    "network": false,
+    "shell": ["dotnet"]
+  },
+  "contributes": {
+    "stacks": ["stacks/dotnet.json"],
+    "skills": ["skills/dotnet-review.md"],
+    "templates": ["templates/dotnet-change.md"],
+    "validators": ["validators/quality-gates.json"]
+  }
+}

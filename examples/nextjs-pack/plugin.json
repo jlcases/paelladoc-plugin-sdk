@@ -15,6 +15,7 @@
     "shell": ["pnpm", "npm", "npx"]
   },
   "contributes": {
+    "stacks": ["stacks/nextjs.json"],
     "skills": ["skills/nextjs-review.md"],
     "templates": ["templates/prd-nextjs-saas.md"],
     "validators": ["validators/quality-gates.json"]

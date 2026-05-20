@@ -167,6 +167,31 @@ def test_reference_method_packs_validate(example_dir: str) -> None:
     assert manifest.plugin_type == "method_pack"
 
 
+@pytest.mark.parametrize(
+    "example_dir",
+    [
+        "examples/django-pack",
+        "examples/dotnet-pack",
+        "examples/fastapi-pack",
+        "examples/java-pack",
+        "examples/nextjs-pack",
+        "examples/rails-pack",
+        "examples/react-pack",
+        "examples/ruby-pack",
+    ],
+)
+def test_reference_stack_packs_validate(example_dir: str) -> None:
+    manifest = validate_plugin_dir(Path(example_dir))
+
+    assert manifest.plugin_type == "stack_pack"
+    assert manifest.permissions["repo_read"] is True
+    assert manifest.permissions["repo_write"] is False
+    assert "stacks" in manifest.contributes
+    assert "skills" in manifest.contributes
+    assert "templates" in manifest.contributes
+    assert "validators" in manifest.contributes
+
+
 def test_rejects_path_traversal(tmp_path: Path) -> None:
     manifest = base_manifest()
     manifest["contributes"] = {"skills": ["../secret.md"]}

@@ -1,0 +1,16 @@
+{
+  "schema_version": "1",
+  "key": "java",
+  "label": "Java",
+  "languages": ["java"],
+  "frameworks": ["spring", "quarkus", "micronaut"],
+  "recommended_gates": [
+    "./gradlew check",
+    "./gradlew spotlessCheck",
+    "./mvnw verify"
+  ],
+  "detection": {
+    "required_any": ["build.gradle", "build.gradle.kts", "pom.xml"],
+    "optional": ["src/main/java", "src/test/java"]
+  }
+}
