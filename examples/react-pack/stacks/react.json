@@ -1,0 +1,18 @@
+{
+  "schema_version": "1",
+  "key": "react",
+  "label": "React",
+  "languages": ["typescript", "javascript"],
+  "frameworks": ["react", "vite"],
+  "recommended_gates": [
+    "pnpm lint",
+    "pnpm typecheck",
+    "pnpm test",
+    "pnpm build"
+  ],
+  "detection": {
+    "required_any": ["package.json"],
+    "dependencies_any": ["react"],
+    "optional": ["src", "vite.config.ts", "eslint.config.js", "tsconfig.json"]
+  }
+}

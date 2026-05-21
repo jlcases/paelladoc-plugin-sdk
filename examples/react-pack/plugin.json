@@ -1,0 +1,23 @@
+{
+  "schema_version": "1",
+  "id": "dev.paelladoc.react-pack",
+  "plugin_type": "stack_pack",
+  "name": "React Pack",
+  "version": "0.1.0",
+  "publisher": "PAELLADOC",
+  "license": "MIT",
+  "homepage": "https://react.dev/",
+  "description": "Skills, templates, and validators for production React applications.",
+  "permissions": {
+    "repo_read": true,
+    "repo_write": false,
+    "network": false,
+    "shell": ["pnpm", "npm", "yarn"]
+  },
+  "contributes": {
+    "stacks": ["stacks/react.json"],
+    "skills": ["skills/react-review.md"],
+    "templates": ["templates/react-feature.md"],
+    "validators": ["validators/quality-gates.json"]
+  }
+}

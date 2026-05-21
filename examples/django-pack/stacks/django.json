@@ -1,0 +1,17 @@
+{
+  "schema_version": "1",
+  "key": "django",
+  "label": "Django",
+  "languages": ["python"],
+  "frameworks": ["django"],
+  "recommended_gates": [
+    "python manage.py check",
+    "python manage.py makemigrations --check --dry-run",
+    "pytest -q"
+  ],
+  "detection": {
+    "required_any": ["manage.py"],
+    "dependencies_any": ["django"],
+    "optional": ["settings.py", "apps.py", "migrations", "tests"]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "name": "dotnet-quality-gates",
+  "commands": [
+    { "name": "restore", "command": ["dotnet", "restore"] },
+    { "name": "format", "command": ["dotnet", "format", "--verify-no-changes"] },
+    { "name": "test", "command": ["dotnet", "test", "--no-restore"] }
+  ]
+}

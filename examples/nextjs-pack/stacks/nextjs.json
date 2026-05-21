@@ -1,0 +1,18 @@
+{
+  "schema_version": "1",
+  "key": "nextjs",
+  "label": "Next.js",
+  "languages": ["typescript", "javascript"],
+  "frameworks": ["nextjs", "react"],
+  "recommended_gates": [
+    "pnpm exec eslint .",
+    "pnpm typecheck",
+    "pnpm test",
+    "pnpm build"
+  ],
+  "detection": {
+    "required_any": ["package.json", "next.config.js", "next.config.mjs", "next.config.ts"],
+    "dependencies_any": ["next"],
+    "optional": ["app", "pages", "src", "eslint.config.mjs", "tsconfig.json"]
+  }
+}

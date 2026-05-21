@@ -1,0 +1,23 @@
+{
+  "schema_version": "1",
+  "id": "dev.paelladoc.ruby-pack",
+  "plugin_type": "stack_pack",
+  "name": "Ruby Pack",
+  "version": "0.1.0",
+  "publisher": "PAELLADOC",
+  "license": "MIT",
+  "homepage": "https://www.ruby-lang.org/",
+  "description": "Skills, templates, and validators for production Ruby services and gems.",
+  "permissions": {
+    "repo_read": true,
+    "repo_write": false,
+    "network": false,
+    "shell": ["bundle", "ruby"]
+  },
+  "contributes": {
+    "stacks": ["stacks/ruby.json"],
+    "skills": ["skills/ruby-review.md"],
+    "templates": ["templates/ruby-change.md"],
+    "validators": ["validators/quality-gates.json"]
+  }
+}

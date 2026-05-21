@@ -57,6 +57,10 @@ are rejected.
 
 - `aider-adapter`: agent CLI adapter.
 - `github-mcp-pack`: MCP pack for PR/repo metadata.
+- `ruby-pack`: stack pack for Ruby libraries and services.
+- `java-pack`: stack pack for Gradle or Maven Java projects.
+- `react-pack`: stack pack for React applications.
+- `dotnet-pack`: stack pack for .NET services and libraries.
 - `nextjs-pack`: stack pack for Next.js.
 - `fastapi-pack`: stack pack for Python APIs.
 - `django-pack`: stack pack for Django products.

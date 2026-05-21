@@ -15,6 +15,7 @@
     "shell": ["pytest", "ruff", "alembic", "python"]
   },
   "contributes": {
+    "stacks": ["stacks/fastapi.json"],
     "skills": ["skills/fastapi-review.md"],
     "templates": ["templates/api-change.md"],
     "validators": ["validators/quality-gates.json"]

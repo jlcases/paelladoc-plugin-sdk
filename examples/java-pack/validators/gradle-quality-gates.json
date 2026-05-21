@@ -1,0 +1,8 @@
+{
+  "schema_version": "1",
+  "name": "java-gradle-quality-gates",
+  "commands": [
+    { "name": "gradle-check", "command": ["./gradlew", "check"] },
+    { "name": "spotless-check", "command": ["./gradlew", "spotlessCheck"] }
+  ]
+}

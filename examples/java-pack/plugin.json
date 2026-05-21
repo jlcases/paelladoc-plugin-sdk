@@ -1,0 +1,26 @@
+{
+  "schema_version": "1",
+  "id": "dev.paelladoc.java-pack",
+  "plugin_type": "stack_pack",
+  "name": "Java Pack",
+  "version": "0.1.0",
+  "publisher": "PAELLADOC",
+  "license": "MIT",
+  "homepage": "https://dev.java/",
+  "description": "Skills, templates, and validators for production Java services using Gradle or Maven.",
+  "permissions": {
+    "repo_read": true,
+    "repo_write": false,
+    "network": false,
+    "shell": ["gradlew", "mvnw", "gradle", "mvn"]
+  },
+  "contributes": {
+    "stacks": ["stacks/java.json"],
+    "skills": ["skills/java-review.md"],
+    "templates": ["templates/java-change.md"],
+    "validators": [
+      "validators/gradle-quality-gates.json",
+      "validators/maven-quality-gates.json"
+    ]
+  }
+}

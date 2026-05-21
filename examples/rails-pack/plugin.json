@@ -15,6 +15,7 @@
     "shell": ["rails", "bundle"]
   },
   "contributes": {
+    "stacks": ["stacks/rails.json"],
     "skills": ["skills/rails-review.md"],
     "templates": ["templates/feature-change.md"],
     "validators": ["validators/quality-gates.json"]

@@ -1,0 +1,17 @@
+{
+  "schema_version": "1",
+  "key": "fastapi",
+  "label": "FastAPI",
+  "languages": ["python"],
+  "frameworks": ["fastapi", "sqlalchemy", "alembic"],
+  "recommended_gates": [
+    "ruff check .",
+    "pytest -q",
+    "alembic heads"
+  ],
+  "detection": {
+    "required_any": ["pyproject.toml", "requirements.txt", "uv.lock"],
+    "dependencies_any": ["fastapi"],
+    "optional": ["alembic.ini", "app", "src", "tests"]
+  }
+}

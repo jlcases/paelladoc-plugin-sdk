@@ -15,6 +15,7 @@
     "shell": ["python", "pytest", "ruff"]
   },
   "contributes": {
+    "stacks": ["stacks/django.json"],
     "skills": ["skills/django-review.md"],
     "templates": ["templates/model-change.md"],
     "validators": ["validators/quality-gates.json"]

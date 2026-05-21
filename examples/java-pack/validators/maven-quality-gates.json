@@ -1,0 +1,7 @@
+{
+  "schema_version": "1",
+  "name": "java-maven-quality-gates",
+  "commands": [
+    { "name": "maven-verify", "command": ["./mvnw", "verify"] }
+  ]
+}

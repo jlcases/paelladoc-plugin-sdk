@@ -1,0 +1,18 @@
+{
+  "schema_version": "1",
+  "key": "rails",
+  "label": "Ruby on Rails",
+  "languages": ["ruby"],
+  "frameworks": ["rails"],
+  "recommended_gates": [
+    "bundle check",
+    "bin/rails test",
+    "bundle exec rubocop",
+    "bundle exec brakeman"
+  ],
+  "detection": {
+    "required_any": ["Gemfile", "config/application.rb"],
+    "dependencies_any": ["rails"],
+    "optional": ["app", "db/migrate", "test", "spec"]
+  }
+}

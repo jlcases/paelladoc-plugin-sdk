@@ -1,0 +1,16 @@
+{
+  "schema_version": "1",
+  "key": "dotnet",
+  "label": ".NET",
+  "languages": ["csharp", "fsharp"],
+  "frameworks": ["aspnetcore", "dotnet"],
+  "recommended_gates": [
+    "dotnet restore",
+    "dotnet format --verify-no-changes",
+    "dotnet test --no-restore"
+  ],
+  "detection": {
+    "required_any": ["*.sln", "*.csproj", "*.fsproj"],
+    "optional": [".editorconfig", "Directory.Build.props", "global.json"]
+  }
+}
