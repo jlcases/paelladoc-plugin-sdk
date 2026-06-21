@@ -5,7 +5,12 @@ from pathlib import Path
 
 import pytest
 
-from paelladoc_plugin_sdk import ManifestError, validate_plugin_dir
+from paelladoc_plugin_sdk import (
+    DecisionPackDefinition,
+    ManifestError,
+    load_decision_pack_definition_file,
+    validate_plugin_dir,
+)
 
 
 def write_plugin(root: Path, manifest: dict[str, object]) -> None:
@@ -65,6 +70,22 @@ def valid_method_document() -> dict[str, object]:
     }
 
 
+def valid_decision_pack_document() -> dict[str, object]:
+    return {
+        "schema_version": "1",
+        "key": "cpo_strategy",
+        "label": "CPO Strategy",
+        "purpose": "Create a CPO briefing before a strategic answer.",
+        "input_schema": {"type": "object"},
+        "retrieval_plan": ["Search product KG chunks."],
+        "required_sources": ["product_kg"],
+        "scoring_rules": ["Separate evidence from inference."],
+        "missing_info_policy": "Ask only for missing information that changes the decision.",
+        "output_schema": {"type": "object"},
+        "prompt_contract": "Lead with the decision.",
+    }
+
+
 def base_manifest() -> dict[str, object]:
     return {
         "schema_version": "1",
@@ -116,6 +137,64 @@ def test_accepts_method_contributions(tmp_path: Path) -> None:
     assert loaded.contributes["methods"] == (Path("methods/jtbd.json"),)
 
 
+def test_accepts_decision_pack_contributions(tmp_path: Path) -> None:
+    (tmp_path / "decision_packs").mkdir()
+    (tmp_path / "decision_packs" / "cpo.json").write_text(
+        json.dumps(valid_decision_pack_document()), encoding="utf-8"
+    )
+    manifest = base_manifest()
+    manifest["plugin_type"] = "decision_pack"
+    manifest["contributes"] = {"decision_packs": ["decision_packs/cpo.json"]}
+    write_plugin(tmp_path, manifest)
+
+    loaded = validate_plugin_dir(tmp_path)
+
+    assert loaded.plugin_type == "decision_pack"
+    assert loaded.contributes["decision_packs"] == (Path("decision_packs/cpo.json"),)
+
+
+def test_rejects_decision_pack_without_pack_contribution(tmp_path: Path) -> None:
+    manifest = base_manifest()
+    manifest["plugin_type"] = "decision_pack"
+    manifest["contributes"] = {"skills": ["skills/review.md"]}
+    write_plugin(tmp_path, manifest)
+
+    with pytest.raises(ManifestError, match="must contribute at least one decision pack"):
+        validate_plugin_dir(tmp_path)
+
+
+def test_rejects_invalid_decision_pack_definition(tmp_path: Path) -> None:
+    (tmp_path / "decision_packs").mkdir()
+    document = valid_decision_pack_document()
+    document["key"] = "Bad Key"
+    (tmp_path / "decision_packs" / "cpo.json").write_text(
+        json.dumps(document), encoding="utf-8"
+    )
+    manifest = base_manifest()
+    manifest["plugin_type"] = "decision_pack"
+    manifest["contributes"] = {"decision_packs": ["decision_packs/cpo.json"]}
+    write_plugin(tmp_path, manifest)
+
+    with pytest.raises(ManifestError, match="snake_case"):
+        validate_plugin_dir(tmp_path)
+
+
+def test_loads_decision_pack_definition_directly(tmp_path: Path) -> None:
+    path = tmp_path / "cpo.json"
+    path.write_text(json.dumps(valid_decision_pack_document()), encoding="utf-8")
+
+    definition = load_decision_pack_definition_file(
+        path,
+        plugin_id="dev.example.cpo",
+        source_path=Path("decision_packs/cpo.json"),
+    )
+
+    assert isinstance(definition, DecisionPackDefinition)
+    assert definition.plugin_id == "dev.example.cpo"
+    assert definition.key == "cpo_strategy"
+    assert definition.required_sources == ("product_kg",)
+
+
 def test_rejects_method_pack_without_method_contribution(tmp_path: Path) -> None:
     manifest = base_manifest()
     manifest["plugin_type"] = "method_pack"
@@ -165,6 +244,19 @@ def test_reference_method_packs_validate(example_dir: str) -> None:
     manifest = validate_plugin_dir(Path(example_dir))
 
     assert manifest.plugin_type == "method_pack"
+
+
+def test_reference_decision_pack_validates() -> None:
+    manifest = validate_plugin_dir(Path("examples/compass-decision-pack"))
+
+    assert manifest.plugin_type == "decision_pack"
+    assert len(manifest.contributes["decision_packs"]) == 4
+    definition = load_decision_pack_definition_file(
+        Path("examples/compass-decision-pack/decision_packs/cpo_strategy.json"),
+        plugin_id=manifest.plugin_id,
+        source_path=Path("decision_packs/cpo_strategy.json"),
+    )
+    assert definition.key == "compass_cpo_strategy"
 
 
 @pytest.mark.parametrize(

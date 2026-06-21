@@ -1,0 +1,48 @@
+{
+  "schema_version": "1",
+  "key": "semantic_frontier",
+  "label": "Semantic Frontier",
+  "purpose": "Generate product opportunities between selected KG zones. The host should retrieve artifacts, relations, and semantic chunks around each selected zone, then ask the model to propose bridge ideas that plausibly live between them.",
+  "input_schema": {
+    "type": "object",
+    "required": ["project_id", "selected_zone_ids"],
+    "properties": {
+      "project_id": { "type": "string" },
+      "selected_zone_ids": { "type": "array", "items": { "type": "string" }, "minItems": 2 },
+      "creative_mode": { "type": "string", "enum": ["conservative", "balanced", "exploratory"] },
+      "constraints": { "type": "array", "items": { "type": "string" } }
+    }
+  },
+  "retrieval_plan": [
+    "Retrieve top artifacts, semantic chunks, and explicit KG relations for each selected zone.",
+    "Retrieve nearest shared neighbors, two-hop connectors, and semantically intermediate chunks between the selected zones.",
+    "Extract common jobs, user objects, verbs, metrics, constraints, and risk terms from the selected zones.",
+    "Generate bridge hypotheses and reject ideas that cannot cite evidence from at least two selected zones.",
+    "For every idea, include the bridge mechanism, why it belongs between the zones, and the minimum validation signal."
+  ],
+  "required_sources": [
+    "selected_kg_zones",
+    "semantic_chunks",
+    "artifact_relations",
+    "nearest_neighbors",
+    "provenance",
+    "validation_evidence"
+  ],
+  "scoring_rules": [
+    "A bridge idea must cite evidence from at least two selected zones.",
+    "Prefer ideas that create a user transition, shared decision, or measurable workflow across the zones.",
+    "Penalize ideas that only concatenate zone names or reuse generic product templates.",
+    "When semantic distance is high, label the idea as speculative and make the validation bar explicit."
+  ],
+  "missing_info_policy": "If the selected zones lack a shared user job or metric, still generate ideas, but mark them as exploratory and ask for the one user decision or business constraint needed to judge them.",
+  "output_schema": {
+    "type": "object",
+    "required": ["bridge_ideas", "rejects", "validation_plan"],
+    "properties": {
+      "bridge_ideas": { "type": "array", "items": { "type": "string" } },
+      "rejects": { "type": "array", "items": { "type": "string" } },
+      "validation_plan": { "type": "array", "items": { "type": "string" } }
+    }
+  },
+  "prompt_contract": "Act as a creative but evidence-disciplined product strategist. Generate useful opportunities between the selected zones, not generic recommendations. Each idea must name the user transition it improves, the KG evidence it uses from each zone, and the quickest way to disprove it. Respond in the user's language."
+}

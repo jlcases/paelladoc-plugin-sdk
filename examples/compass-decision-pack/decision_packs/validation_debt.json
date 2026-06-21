@@ -1,0 +1,49 @@
+{
+  "schema_version": "1",
+  "key": "validation_debt",
+  "label": "Validation Debt",
+  "purpose": "Identify product areas that are heavily built but weakly validated. The pack turns KG density, provenance, relation topology, and evidence gaps into an executive list of where to pause, validate, or cut scope.",
+  "input_schema": {
+    "type": "object",
+    "required": ["project_id"],
+    "properties": {
+      "project_id": { "type": "string" },
+      "scope": { "type": "string" },
+      "minimum_surface": { "type": "integer", "minimum": 1 },
+      "decision_deadline": { "type": "string" }
+    }
+  },
+  "retrieval_plan": [
+    "Cluster the KG by product zone and compute built surface for each zone.",
+    "Retrieve validation evidence for each zone: user research, analytics, experiments, product decisions, acceptance evidence, and delivery-only checks.",
+    "Compare built surface against validation coverage and provenance quality.",
+    "Highlight zones with high built surface, high relation count, reverse-intake-heavy provenance, and missing outcome evidence.",
+    "Retrieve representative artifacts for every flagged zone so the PM can inspect why the zone was scored."
+  ],
+  "required_sources": [
+    "product_kg",
+    "semantic_chunks",
+    "artifact_relations",
+    "provenance",
+    "validation_evidence",
+    "decision_memory"
+  ],
+  "scoring_rules": [
+    "High built surface plus low product validation equals high validation debt.",
+    "Delivery acceptance criteria do not count as product validation unless they cite user behavior, market evidence, or experiment results.",
+    "Reverse-intake-only zones need stronger validation before new scope is recommended.",
+    "A zone with business commitments may be flagged as protect-and-measure instead of cut."
+  ],
+  "missing_info_policy": "If validation evidence is missing, do not ask for generic context. Ask for the smallest proof that would justify continued investment: usage, conversion, retention, revenue, sponsor commitment, or explicit strategic decision.",
+  "output_schema": {
+    "type": "object",
+    "required": ["top_validation_debts", "protect", "pause", "measure_next"],
+    "properties": {
+      "top_validation_debts": { "type": "array", "items": { "type": "string" } },
+      "protect": { "type": "array", "items": { "type": "string" } },
+      "pause": { "type": "array", "items": { "type": "string" } },
+      "measure_next": { "type": "array", "items": { "type": "string" } }
+    }
+  },
+  "prompt_contract": "Answer like a product operator reviewing investment risk. Lead with the three most important validation debts. Use plain product language, not KG jargon. For each flagged area, state the built signal, the missing validation signal, and the decision the PM should make next."
+}

@@ -11,6 +11,7 @@ orchestration, licensing, updater, and privacy enforcement stay inside the app.
 
 - Skills and workflows.
 - Method definitions that rename artifact types, tabs, menus, sidebar language, and artifact templates.
+- Decision evidence packs that define how Compass/Brújula should retrieve and score context before strategic product answers.
 - Stack definitions for framework-specific defaults.
 - MCP server definitions.
 - Agent engine adapters.
@@ -21,6 +22,7 @@ orchestration, licensing, updater, and privacy enforcement stay inside the app.
 ## Plugin Types
 
 - `method_pack`: product/development methods such as User Stories, JTBD, Shape Up, RFCs, ADRs, and review flows.
+- `decision_pack`: read-only evidence recipes for CPO, roadmap, validation-debt, and semantic-frontier conversations.
 - `stack_pack`: framework-specific templates, skills, and validators.
 - `agent_adapter`: support for a coding agent CLI.
 - `mcp_pack`: MCP server declarations and setup guidance.
@@ -70,6 +72,7 @@ are rejected.
 - `jtbd-method-pack`: Jobs To Be Done method pack.
 - `shape-up-method-pack`: Shape Up pitch/cycle method pack.
 - `rfc-adr-method-pack`: RFC/ADR method pack for engineering decisions.
+- `compass-decision-pack`: decision evidence packs for CPO strategy, validation debt, semantic frontiers, and 90-day roadmaps.
 
 These four method packs are the public source of truth for the PAELLADOC
 default methods. The app may bundle them inside the DMG for offline startup,
@@ -86,6 +89,36 @@ to Markdown files inside the plugin root; PAELLADOC uses them to prefill newly
 created artifacts while the artifact instance itself is stored in the app DB.
 Unknown canonical types are rejected by the SDK validator so plugin typos cannot
 surface broken tabs or create buttons in the app.
+
+Decision packs are different from method packs. They do not add artifact types
+or get raw access to PAELLADOC internals. They declare the evidence shape a
+host should assemble before an agent answers a specific kind of product
+question: required sources, retrieval plan, scoring rules, missing-information
+policy, output schema, and prompt contract. The app remains responsible for KG,
+RAG, privacy, ranking, and source filtering.
+
+Example decision pack:
+
+```json
+{
+  "schema_version": "1",
+  "key": "validation_debt",
+  "label": "Validation Debt",
+  "purpose": "Identify product areas that are heavily built but weakly validated.",
+  "input_schema": { "type": "object" },
+  "retrieval_plan": [
+    "Cluster the KG by product zone and compute built surface.",
+    "Retrieve product validation evidence for every zone."
+  ],
+  "required_sources": ["product_kg", "semantic_chunks", "validation_evidence"],
+  "scoring_rules": [
+    "High built surface plus low product validation equals high validation debt."
+  ],
+  "missing_info_policy": "Ask only for the proof that would justify continued investment.",
+  "output_schema": { "type": "object" },
+  "prompt_contract": "Lead with the three most important validation debts."
+}
+```
 
 ## Minimal Manifest
 

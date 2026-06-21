@@ -13,6 +13,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from .decision_packs import DecisionPackError, load_decision_pack_definition_file
+
 
 PLUGIN_SCHEMA_VERSION = "1"
 MANIFEST_FILE = "plugin.json"
@@ -29,11 +31,13 @@ ALLOWED_CONTRIBUTION_KEYS = frozenset(
         "validators",
         "panels",
         "commands",
+        "decision_packs",
     }
 )
 
 ALLOWED_PLUGIN_TYPES = frozenset(
     {
+        "decision_pack",
         "method_pack",
         "stack_pack",
         "agent_adapter",
@@ -180,6 +184,7 @@ def validate_manifest_payload(raw: Any, *, root: Path) -> PluginManifest:
         contributes=contributes,
     )
     _validate_method_contributions(manifest, root=root)
+    _validate_decision_pack_contributions(manifest, root=root)
     return manifest
 
 
@@ -254,6 +259,22 @@ def _validate_method_contributions(manifest: PluginManifest, *, root: Path) -> N
 
     for method_path in method_paths:
         _validate_method_file(root / method_path, root=root, field=f"methods.{method_path}")
+
+
+def _validate_decision_pack_contributions(manifest: PluginManifest, *, root: Path) -> None:
+    decision_pack_paths = manifest.contributes.get("decision_packs", ())
+    if manifest.plugin_type == "decision_pack" and not decision_pack_paths:
+        raise ManifestError("decision_pack plugins must contribute at least one decision pack")
+
+    for decision_pack_path in decision_pack_paths:
+        try:
+            load_decision_pack_definition_file(
+                root / decision_pack_path,
+                plugin_id=manifest.plugin_id,
+                source_path=decision_pack_path,
+            )
+        except DecisionPackError as exc:
+            raise ManifestError(str(exc)) from exc
 
 
 def _validate_method_file(path: Path, *, root: Path, field: str) -> None:
