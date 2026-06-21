@@ -1,0 +1,51 @@
+{
+  "schema_version": "1",
+  "key": "ninety_day_roadmap",
+  "label": "90 Day Roadmap",
+  "purpose": "Turn KG evidence, decision memory, validation debt, and business constraints into a focused 90 day roadmap. The pack should force tradeoffs and avoid listing every possible feature.",
+  "input_schema": {
+    "type": "object",
+    "required": ["project_id", "question"],
+    "properties": {
+      "project_id": { "type": "string" },
+      "question": { "type": "string" },
+      "team_capacity": { "type": "string" },
+      "business_goal": { "type": "string" },
+      "must_keep_commitments": { "type": "array", "items": { "type": "string" } }
+    }
+  },
+  "retrieval_plan": [
+    "Retrieve current product zones, built density, relation topology, and recent decision memory.",
+    "Retrieve high validation-debt zones and explicit business commitments.",
+    "Retrieve artifacts that represent core product flows, growth loops, monetization constraints, and delivery risk.",
+    "Convert the evidence into no more than three strategic themes for the next 90 days.",
+    "For each theme, define objective, bets, non-goals, validation signal, and stop condition."
+  ],
+  "required_sources": [
+    "product_kg",
+    "artifact_relations",
+    "semantic_chunks",
+    "decision_memory",
+    "validation_evidence",
+    "business_constraints"
+  ],
+  "scoring_rules": [
+    "A 90 day roadmap must have one primary strategic objective and at most three themes.",
+    "Prioritize work that reduces the largest product risk before adding new surface.",
+    "Separate commitments to protect from opportunities to validate.",
+    "Every roadmap item needs a measurable learning or business signal."
+  ],
+  "missing_info_policy": "If team capacity or business goal is missing, present a default conservative roadmap and ask for the one missing constraint that would most change sequencing.",
+  "output_schema": {
+    "type": "object",
+    "required": ["north_star", "themes", "non_goals", "risks", "weekly_learning_loop"],
+    "properties": {
+      "north_star": { "type": "string" },
+      "themes": { "type": "array", "items": { "type": "string" } },
+      "non_goals": { "type": "array", "items": { "type": "string" } },
+      "risks": { "type": "array", "items": { "type": "string" } },
+      "weekly_learning_loop": { "type": "array", "items": { "type": "string" } }
+    }
+  },
+  "prompt_contract": "Answer as a focused CPO. Do not produce a feature dump. Give one 90 day direction, three or fewer roadmap themes, explicit non-goals, and the learning loop that tells the team whether the roadmap is working. Use evidence, but keep language executive-readable."
+}

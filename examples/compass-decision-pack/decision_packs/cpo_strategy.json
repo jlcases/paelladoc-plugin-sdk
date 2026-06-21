@@ -1,0 +1,50 @@
+{
+  "schema_version": "1",
+  "key": "compass_cpo_strategy",
+  "label": "CPO Strategy",
+  "purpose": "Prepare a senior product strategy answer from product memory. The host should assemble evidence about built surface, user-facing flows, product topology, provenance, decision history, and missing market signals before the model recommends a direction.",
+  "input_schema": {
+    "type": "object",
+    "required": ["question", "project_id"],
+    "properties": {
+      "question": { "type": "string" },
+      "project_id": { "type": "string" },
+      "time_horizon": { "type": "string" },
+      "known_business_constraints": { "type": "array", "items": { "type": "string" } }
+    }
+  },
+  "retrieval_plan": [
+    "Retrieve KG zones and artifacts related to the strategic question, including neighboring capabilities and competing product narratives.",
+    "Summarize provenance mix: authored product intent, reverse intake, repo evidence, chats, decisions, and usage or market evidence if available.",
+    "Rank built areas by product weight, distance from the product core, validation coverage, and decision recency.",
+    "Retrieve prior decisions or chat memory that may explain business constraints, monetization limits, or strategic pivots.",
+    "Collect missing information that would materially change the recommendation."
+  ],
+  "required_sources": [
+    "product_kg",
+    "semantic_chunks",
+    "provenance",
+    "artifact_relations",
+    "decision_memory",
+    "repo_evidence"
+  ],
+  "scoring_rules": [
+    "Prefer evidence with independent provenance over reverse-intake-only inference.",
+    "Separate built-product facts, market evidence, business constraints, and PM inference.",
+    "Score confidence down when usage analytics, monetization constraints, or strategic owner intent are missing.",
+    "Choose one strategic line when evidence is sufficient; otherwise ask only the question that changes the decision."
+  ],
+  "missing_info_policy": "Ask for missing information only when it changes the decision. If evidence is enough for a directional recommendation, answer with confidence level and explicit assumptions instead of blocking.",
+  "output_schema": {
+    "type": "object",
+    "required": ["recommendation", "why", "confidence", "risks", "next_decisions"],
+    "properties": {
+      "recommendation": { "type": "string" },
+      "why": { "type": "array", "items": { "type": "string" } },
+      "confidence": { "type": "string", "enum": ["low", "medium", "high"] },
+      "risks": { "type": "array", "items": { "type": "string" } },
+      "next_decisions": { "type": "array", "items": { "type": "string" } }
+    }
+  },
+  "prompt_contract": "Answer as a senior CPO. Start with the strategic recommendation in the user's language. Do not expose internal acronyms unless they are necessary. Use KG evidence to support the recommendation, but never treat reverse intake as market truth. If the answer depends on missing usage or business data, state exactly which missing fact would change the recommendation."
+}

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.paelladoc.com/decision-pack-v1.schema.json",
+  "title": "PAELLADOC Decision Pack v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "key",
+    "label",
+    "purpose",
+    "input_schema",
+    "retrieval_plan",
+    "required_sources",
+    "scoring_rules",
+    "missing_info_policy",
+    "output_schema",
+    "prompt_contract"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "key": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,79}$"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 700
+    },
+    "input_schema": {
+      "type": "object"
+    },
+    "retrieval_plan": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 220
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "required_sources": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "scoring_rules": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 260
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "missing_info_policy": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 700
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "prompt_contract": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2400
+    }
+  }
+}

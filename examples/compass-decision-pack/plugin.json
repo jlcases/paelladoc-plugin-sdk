@@ -1,0 +1,24 @@
+{
+  "schema_version": "1",
+  "id": "dev.paelladoc.compass-decision-pack",
+  "plugin_type": "decision_pack",
+  "name": "Compass Decision Pack",
+  "version": "0.1.0",
+  "publisher": "PAELLADOC",
+  "license": "Apache-2.0",
+  "description": "Reference decision evidence packs for strategic product conversations grounded in PAELLADOC memory.",
+  "permissions": {
+    "repo_read": false,
+    "repo_write": false,
+    "network": false,
+    "shell": []
+  },
+  "contributes": {
+    "decision_packs": [
+      "decision_packs/cpo_strategy.json",
+      "decision_packs/validation_debt.json",
+      "decision_packs/semantic_frontier.json",
+      "decision_packs/ninety_day_roadmap.json"
+    ]
+  }
+}
